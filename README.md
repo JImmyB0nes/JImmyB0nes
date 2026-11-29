@@ -2,13 +2,13 @@
 
 ![Banner](assets/banner.svg)
 
-### ⚡ Local-first, always.
+**Solar · Home Assistant · Self-Hosting**
 
-No cloud. No subscriptions. No middlemen — just hardware that answers to you.
+*Reverse-engineering hardware so it talks to your house — not to someone else's cloud.*
 
 [![Followers](https://img.shields.io/github/followers/JImmyB0nes?style=for-the-badge&logo=github&label=Followers&labelColor=21262d&color=1f6feb)](https://github.com/JImmyB0nes?tab=followers)
 [![Stars](https://img.shields.io/github/stars/JImmyB0nes?style=for-the-badge&logo=github&label=Stars&labelColor=21262d&color=f5c518)](https://github.com/JImmyB0nes?tab=repositories)
-[![Releases](https://img.shields.io/github/v/release/JImmyB0nes/TILageMonitor?style=for-the-badge&logo=git&label=Latest%20Release&labelColor=21262d&color=3fb950)](https://github.com/JImmyB0nes/TILageMonitor/releases)
+[![Latest Release](https://img.shields.io/github/v/release/JImmyB0nes/TILageMonitor?style=for-the-badge&logo=git&label=Latest%20Release&labelColor=21262d&color=3fb950)](https://github.com/JImmyB0nes/TILageMonitor/releases)
 [![README views](https://komarev.com/ghpvc/?username=JImmyB0nes&repo=JImmyB0nes&label=README%20views&color=007ec6&style=for-the-badge)](#)
 
 </div>
@@ -19,81 +19,143 @@ No cloud. No subscriptions. No middlemen — just hardware that answers to you.
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&width=700&lines=Reverse-engineering+solar+inverter+protocols;Shipping+Home+Assistant+integrations;Building+native+Windows+tray+apps;Self-hosting+everything+that+matters)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=21&pause=1200&color=58A6FF&center=true&vCenter=true&width=680&lines=Reverse-engineering+solar+inverter+protocols;Shipping+Home+Assistant+integrations;Building+native+Windows+tray+apps;Self-hosting+everything+that+matters)](https://git.io/typing-svg)
 
 </div>
+
+<br>
+
+<table>
+<tr>
+<td width="50%">
+
+**🎯 Philosophy**
+
+- **Local-first** — if it needs the internet to work on a Tuesday afternoon, it's broken
+- **Own your data** — your power usage, your messages, your passwords
+- **Read the protocol** — the datasheet is a suggestion; the TCP capture is the truth
+- **Ship it** — a tool people can actually install beats a perfect blog post every time
+
+</td>
+<td width="50%">
+
+**⚡ By the numbers**
+
+| | |
+|---|---|
+| 🌞 Solar integrations | 2 (fully local ↔ cloud portal) |
+| 🏥 Healthcare software | TI-Lage Monitor, live in practices |
+| 🔐 E2E-encrypted chat | Enigma 3 client, desktop + Android |
+| 🧩 HA integrations | 3 published, HACS-installable |
+
+</td>
+</tr>
+</table>
 
 ---
 
 ## 📦 Projects
 
+### ⭐ Featured: [Envertech_local](https://github.com/JImmyB0nes/Envertech_local)
+
+<table>
+<tr>
+<td>
+
+Local Home Assistant integration for Envertech microinverters — real-time power, yield and grid data straight over LAN. **No cloud, no account, no internet required.** Reverse-engineered the local TCP protocol, shipped it to the community.
+
+<a href="https://github.com/JImmyB0nes/Envertech_local/releases"><img src="https://img.shields.io/github/downloads/JImmyB0nes/Envertech_local/total?label=release%20downloads&labelColor=555&color=%2384b91e" alt="release downloads" /></a>
+<a href="https://github.com/JImmyB0nes/Envertech_local/releases/latest"><img src="https://img.shields.io/github/v/release/JImmyB0nes/Envertech_local?sort=semver&label=release&color=3fb950" alt="release" /></a>
+<a href="https://github.com/JImmyB0nes/Envertech_local"><img src="https://img.shields.io/badge/HACS-41BDF5?style=flat&logo=homeassistant&logoColor=white" alt="HACS" /></a>
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python" />
+
+</td>
+</tr>
+</table>
+
+<details open>
+<summary><b>All projects</b></summary>
+<br>
+
 <table>
   <thead>
     <tr>
-      <th width="30%">Project</th>
+      <th width="28%">Project</th>
       <th>What it does</th>
-      <th width="14%" align="center">Stack</th>
+      <th width="17%" align="center">Live badges</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <a href="https://github.com/JImmyB0nes/Envertech_local"><b>Envertech_local</b></a> 🏆<br>
-        <sub><img src="https://img.shields.io/github/v/release/JImmyB0nes/Envertech_local?style=flat-square&labelColor=21262d&color=3fb950" alt="release" /> <img src="https://img.shields.io/badge/HACS-41BDF5?style=flat-square&logo=homeassistant&logoColor=white" alt="HACS" /></sub>
-      </td>
-      <td>Local Home Assistant integration for Envertech microinverters — real-time power, yield and grid data straight over LAN. <b>No cloud, no account, no internet required.</b></td>
-      <td align="center"><img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /></td>
-    </tr>
-    <tr>
-      <td>
         <a href="https://github.com/JImmyB0nes/TILageMonitor"><b>TI-Lage Monitor</b></a><br>
-        <sub><img src="https://img.shields.io/github/v/release/JImmyB0nes/TILageMonitor?style=flat-square&labelColor=21262d&color=3fb950" alt="release" /> <img src="https://img.shields.io/badge/gematik-000000?style=flat-square&logo=germandev&logoColor=white" alt="gematik" /></sub>
+        <sub>Windows tray · gematik TI</sub>
       </td>
-      <td>Windows tray app for the German Telematikinfrastruktur (TI) — live connector status (RISE, secunet, KoCoBox), card / PIN / VPN indicators and notifications for day-to-day practice operations.</td>
-      <td align="center"><img src="https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white" alt="C#" /> <img src="https://img.shields.io/badge/WPF-0078D6?style=flat-square&logo=dotnet&logoColor=white" alt="WPF" /></td>
+      <td>Live connector status (RISE, secunet, KoCoBox), card / PIN / VPN indicators and notifications for day-to-day practice operations. 14-day history, optional connector integration.</td>
+      <td align="center">
+        <a href="https://github.com/JImmyB0nes/TILageMonitor/releases"><img src="https://img.shields.io/github/downloads/JImmyB0nes/TILageMonitor/total?label=release%20downloads&labelColor=555&color=%2384b91e" alt="release downloads" /></a><br>
+        <img src="https://komarev.com/ghpvc/?username=JImmyB0nes&repo=TILageMonitor&label=README%20views&color=007ec6&style=flat" alt="README views" />
+      </td>
     </tr>
     <tr>
       <td>
         <a href="https://github.com/JImmyB0nes/SecureChat-App"><b>SecureChat-App</b></a> <sub>· Enigma 3</sub><br>
-        <sub><img src="https://img.shields.io/github/v/release/JImmyB0nes/SecureChat-App?style=flat-square&labelColor=21262d&color=3fb950" alt="release" /> <img src="https://img.shields.io/badge/E2EE-8957e5?style=flat-square&logo=protonmail&logoColor=white" alt="E2EE" /></sub>
+        <sub>Electron + Capacitor · E2EE</sub>
       </td>
-      <td>Desktop and Android client for self-hosted SecureChat — end-to-end encrypted messaging, calls and rooms you fully own. Electron + Capacitor.</td>
-      <td align="center"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /></td>
+      <td>Desktop and Android client for self-hosted SecureChat — end-to-end encrypted messaging, calls and rooms you fully own.</td>
+      <td align="center">
+        <a href="https://github.com/JImmyB0nes/SecureChat-App/releases"><img src="https://img.shields.io/github/downloads/JImmyB0nes/SecureChat-App/total?label=release%20downloads&labelColor=555&color=%2384b91e" alt="release downloads" /></a><br>
+        <img src="https://komarev.com/ghpvc/?username=JImmyB0nes&repo=SecureChat-App&label=README%20views&color=007ec6&style=flat" alt="README views" />
+      </td>
     </tr>
     <tr>
       <td>
         <a href="https://github.com/JImmyB0nes/envertech_solar"><b>envertech_solar</b></a><br>
-        <sub><img src="https://img.shields.io/github/v/release/JImmyB0nes/envertech_solar?style=flat-square&labelColor=21262d&color=3fb950" alt="release" /> <img src="https://img.shields.io/badge/HACS-41BDF5?style=flat-square&logo=homeassistant&logoColor=white" alt="HACS" /></sub>
+        <sub>Python · HACS · cloud companion</sub>
       </td>
-      <td>Cloud-portal companion integration: live production, generation, income and CO₂ savings from the Envertech Solar Portal, wired into your energy dashboards.</td>
-      <td align="center"><img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /></td>
+      <td>Production, generation, income and CO₂ savings from the Envertech Solar Portal, wired into your energy dashboards.</td>
+      <td align="center">
+        <a href="https://github.com/JImmyB0nes/envertech_solar/releases"><img src="https://img.shields.io/github/downloads/JImmyB0nes/envertech_solar/total?label=release%20downloads&labelColor=555&color=%2384b91e" alt="release downloads" /></a><br>
+        <img src="https://komarev.com/ghpvc/?username=JImmyB0nes&repo=envertech_solar&label=README%20views&color=007ec6&style=flat" alt="README views" />
+      </td>
     </tr>
     <tr>
       <td>
         <a href="https://github.com/JImmyB0nes/OpenGym-HomeAssistant"><b>OpenGym-HomeAssistant</b></a><br>
-        <sub><img src="https://img.shields.io/github/v/release/JImmyB0nes/OpenGym-HomeAssistant?style=flat-square&labelColor=21262d&color=3fb950" alt="release" /> <img src="https://img.shields.io/badge/HACS-41BDF5?style=flat-square&logo=homeassistant&logoColor=white" alt="HACS" /></sub>
+        <sub>Python · HACS · fitness</sub>
       </td>
-      <td>Home Assistant integration for openGym — webhooks, sensors and services that turn your workouts into smart-home triggers.</td>
-      <td align="center"><img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /></td>
+      <td>Webhooks, sensors and services that turn your workouts into smart-home triggers. Training data belongs in your dashboards, not an app store.</td>
+      <td align="center">
+        <a href="https://github.com/JImmyB0nes/OpenGym-HomeAssistant/releases"><img src="https://img.shields.io/github/downloads/JImmyB0nes/OpenGym-HomeAssistant/total?label=release%20downloads&labelColor=555&color=%2384b91e" alt="release downloads" /></a><br>
+        <img src="https://komarev.com/ghpvc/?username=JImmyB0nes&repo=OpenGym-HomeAssistant&label=README%20views&color=007ec6&style=flat" alt="README views" />
+      </td>
     </tr>
     <tr>
       <td>
         <a href="https://github.com/JImmyB0nes/KeePass-DarkMode"><b>KeePass-DarkMode</b></a><br>
-        <sub><img src="https://img.shields.io/github/v/release/JImmyB0nes/KeePass-DarkMode?style=flat-square&labelColor=21262d&color=3fb950" alt="release" /></sub>
+        <sub>C# plugin · Windows</sub>
       </td>
-      <td>Dark theme and full colour customisation plugin for KeePass 2 on Windows. Because password managers shouldn't burn your retinas at 2 AM.</td>
-      <td align="center"><img src="https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white" alt="C#" /></td>
+      <td>Dark theme and full colour customisation for KeePass 2. Because password managers shouldn't burn your retinas at 2 AM.</td>
+      <td align="center">
+        <a href="https://github.com/JImmyB0nes/KeePass-DarkMode/releases"><img src="https://img.shields.io/github/downloads/JImmyB0nes/KeePass-DarkMode/total?label=release%20downloads&labelColor=555&color=%2384b91e" alt="release downloads" /></a><br>
+        <img src="https://komarev.com/ghpvc/?username=JImmyB0nes&repo=KeePass-DarkMode&label=README%20views&color=007ec6&style=flat" alt="README views" />
+      </td>
     </tr>
     <tr>
       <td>
         <a href="https://github.com/JImmyB0nes/TI-Monitor"><b>TI-Monitor</b></a> <sub>· legacy</sub><br>
-        <sub><img src="https://img.shields.io/github/v/release/JImmyB0nes/TI-Monitor?style=flat-square&labelColor=21262d&color=3fb950" alt="release" /></sub>
+        <sub>C# · predecessor of TI-Lage Monitor</sub>
       </td>
-      <td>Predecessor of TI-Lage Monitor — same connector monitoring core, kept for reference and legacy installs.</td>
-      <td align="center"><img src="https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white" alt="C#" /></td>
+      <td>Same connector monitoring core, kept for reference and legacy installs.</td>
+      <td align="center">
+        <a href="https://github.com/JImmyB0nes/TI-Monitor/releases"><img src="https://img.shields.io/github/downloads/JImmyB0nes/TI-Monitor/total?label=release%20downloads&labelColor=555&color=%2384b91e" alt="release downloads" /></a><br>
+        <img src="https://komarev.com/ghpvc/?username=JImmyB0nes&repo=TI-Monitor&label=README%20views&color=007ec6&style=flat" alt="README views" />
+      </td>
     </tr>
   </tbody>
 </table>
+
+</details>
 
 ---
 
@@ -154,6 +216,8 @@ No cloud. No subscriptions. No middlemen — just hardware that answers to you.
 
 <div align="center">
 
-<sub>* Stats cards are rendered by [github-readme-stats](https://github.com/anuraghazra/github-readme-stats) and [streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats) — if one is blank, the service is just having a bad day.</sub>
+<sub>Stats cards: [github-readme-stats](https://github.com/anuraghazra/github-readme-stats) · [streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats) — if one is blank, the service is having a bad day, not the README.</sub>
+
+**⚡ Local-first, always.**
 
 </div>
