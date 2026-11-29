@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 400" font-family="'JetBrains Mono','Fira Code',Consolas,monospace">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="55%" r="60%">
+      <stop offset="0%" stop-color="#1f6feb" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f5c518"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="50%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#3fb950"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1500" height="400" fill="#0d1117"/>
+  <rect width="1500" height="400" fill="url(#glow)"/>
+
+  <!-- grid -->
+  <g stroke="#161b22" stroke-width="1">
+    <path d="M0 100 H1500 M0 200 H1500 M0 300 H1500 M300 0 V400 M600 0 V400 M900 0 V400 M1200 0 V400"/>
+  </g>
+
+  <!-- left: solar / energy motif -->
+  <g opacity="0.9">
+    <circle cx="190" cy="130" r="46" fill="url(#sun)"/>
+    <g stroke="url(#sun)" stroke-width="6" stroke-linecap="round">
+      <path d="M190 48 V20 M190 212 V240 M108 130 H80 M272 130 H300 M132 72 L112 52 M248 72 L268 52 M132 188 L112 208 M248 188 L268 208"/>
+    </g>
+    <!-- panel -->
+    <g stroke="#58a6ff" stroke-width="3" fill="#0d1117">
+      <rect x="80" y="270" width="220" height="90" rx="6" transform="skewX(-18)"/>
+      <path d="M135 270 V360 M190 270 V360 M245 270 V360 M80 300 H300 M80 330 H300" transform="skewX(-18)"/>
+    </g>
+  </g>
+
+  <!-- right: smart-home node motif -->
+  <g>
+    <g stroke="#21262d" stroke-width="2">
+      <path d="M1180 200 L1290 120 M1180 200 L1310 240 M1180 200 L1240 320 M1290 120 L1400 160 M1310 240 L1400 160 M1310 240 L1240 320"/>
+    </g>
+    <g fill="#0d1117" stroke="#58a6ff" stroke-width="3">
+      <circle cx="1180" cy="200" r="14"/>
+      <circle cx="1290" cy="120" r="9"/>
+      <circle cx="1310" cy="240" r="9"/>
+      <circle cx="1240" cy="320" r="9"/>
+    </g>
+    <g fill="#3fb950">
+      <circle cx="1400" cy="160" r="7"/>
+    </g>
+    <!-- house outline -->
+    <path d="M1290 355 L1290 300 L1240 260 L1190 300 L1190 355 Z" fill="none" stroke="#3fb950" stroke-width="3" opacity="0.6"/>
+  </g>
+
+  <!-- circuit accents -->
+  <g stroke="#1f6feb" stroke-width="2" fill="none" opacity="0.5">
+    <path d="M40 60 H120 L140 80 H200"/>
+    <circle cx="205" cy="80" r="4" fill="#1f6feb" stroke="none"/>
+    <path d="M1360 350 H1440 L1460 330"/>
+    <circle cx="1462" cy="328" r="4" fill="#3fb950" stroke="none"/>
+  </g>
+
+  <!-- title -->
+  <text x="750" y="185" text-anchor="middle" font-size="88" font-weight="700" fill="#e6edf3" letter-spacing="4">JImmyB0nes</text>
+  <rect x="470" y="215" width="560" height="4" rx="2" fill="url(#line)"/>
+  <text x="750" y="268" text-anchor="middle" font-size="30" fill="#8b949e" letter-spacing="10">SOLAR · HOME ASSISTANT · SELF-HOSTING</text>
+  <text x="750" y="315" text-anchor="middle" font-size="22" fill="#3fb950" opacity="0.9">local-first, always.</text>
+</svg>
