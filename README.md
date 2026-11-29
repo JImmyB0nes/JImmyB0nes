@@ -143,11 +143,9 @@ No cloud. No subscriptions. No middlemen — just hardware that answers to you.
 <img src="https://github-readme-stats.vercel.app/api?username=JImmyB0nes&show_icons=true&theme=github_dark_dimmed&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9&count_private=true&include_all_commits=true&rank_icon=github" alt="GitHub stats" height="190" />
 <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=JImmyB0nes&layout=compact&theme=github_dark_dimmed&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&langs_count=8" alt="Top languages" height="190" />
 
-<img src="https://github-profile-trophy.vercel.app/?username=JImmyB0nes&theme=discord&no-frame=true&no-bg=true&margin-w=8&column=7" alt="Trophies" />
+<br>
 
-<br><br>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=JImmyB0nes&bg_color=0d1117&color=c9d1d9&line=58a6ff&point=39d353&area=true&area_color=1f6feb&hide_border=true&graph_title=Contribution%20Graph" alt="Contribution graph" width="95%" />
+<img src="https://streak-stats.demolab.com?user=JImmyB0nes&theme=github-dark&hide_border=true&background=0d1117&stroke=30363d&ring=58a6ff&fire=f5c518&currStreakLabel=58a6ff" alt="Current streak" width="95%" />
 
 </div>
 
@@ -155,6 +153,6 @@ No cloud. No subscriptions. No middlemen — just hardware that answers to you.
 
 <div align="center">
 
-<sub>* Stats cards are rendered by [github-readme-stats](https://github.com/anuraghazra/github-readme-stats) — if one is blank, the service is just having a bad day.</sub>
+<sub>* Stats cards are rendered by [github-readme-stats](https://github.com/anuraghazra/github-readme-stats) and [streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats) — if one is blank, the service is just having a bad day.</sub>
 
 </div>
