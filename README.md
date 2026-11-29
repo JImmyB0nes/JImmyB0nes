@@ -9,6 +9,8 @@ No cloud. No subscriptions. No middlemen — just hardware that answers to you.
 [![Followers](https://img.shields.io/github/followers/JImmyB0nes?style=for-the-badge&logo=github&label=Followers&labelColor=21262d&color=1f6feb)](https://github.com/JImmyB0nes?tab=followers)
 [![Stars](https://img.shields.io/github/stars/JImmyB0nes?style=for-the-badge&logo=github&label=Stars&labelColor=21262d&color=f5c518)](https://github.com/JImmyB0nes?tab=repositories)
 [![Releases](https://img.shields.io/github/v/release/JImmyB0nes/TILageMonitor?style=for-the-badge&logo=git&label=Latest%20Release&labelColor=21262d&color=3fb950)](https://github.com/JImmyB0nes/TILageMonitor/releases)
+[![Followers total](https://img.shields.io/github/downloads/JImmyB0nes/total?style=for-the-badge&label=release%20downloads&labelColor=21262d&color=84b91e)](#)
+[![README views](https://komarev.com/ghpvc/?username=JImmyB0nes&repo=JImmyB0nes&label=README%20views&color=007ec6&style=for-the-badge)](#)
 
 </div>
 
