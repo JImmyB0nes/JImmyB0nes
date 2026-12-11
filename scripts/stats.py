@@ -12,6 +12,7 @@ with previously collected data to render offline.
 """
 import datetime as dt
 import json
+import re
 import os
 import pathlib
 import sys
@@ -158,7 +159,61 @@ def collect():
         "projects": projects,
         "calendar": calendar,
         "generated": dt.date.today().isoformat(),
+        "achievements": fetch_achievements(),
     }
+
+
+ACHIEVEMENT_INFO = {
+    "pull-shark": "merged pull requests",
+    "starstruck": "repository stars",
+    "quickdraw": "closed an issue or PR within 5 minutes",
+    "yolo": "merged a PR without review",
+    "pair-extraordinaire": "co-authored merged PRs",
+    "galaxy-brain": "accepted discussion answers",
+    "public-sponsor": "sponsors open source",
+    "arctic-code-vault-contributor": "code in the 2020 Arctic Code Vault",
+    "heart-on-your-sleeve": "reacted with ❤️",
+    "open-sourcerer": "PRs merged in many repositories",
+}
+ACHIEVEMENTS_CACHE = OUT / "achievements.json"
+
+
+def fetch_achievements():
+    """GitHub has no achievements API, so read them from the public profile page.
+
+    Falls back to the last known list when the page cannot be read or parsed.
+    """
+    cached = json.loads(ACHIEVEMENTS_CACHE.read_text()) if ACHIEVEMENTS_CACHE.exists() else []
+    try:
+        req = urllib.request.Request(f"https://github.com/{USER}?tab=achievements",
+                                     headers={"User-Agent": "Mozilla/5.0 profile-stats"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            html = r.read().decode("utf-8", "replace")
+    except urllib.error.URLError:
+        return cached
+    found = {}
+    for block in re.findall(r'<a[^>]+href="[^"]*achievement=([a-z0-9-]+)[^"]*"[^>]*>(.*?)</a>', html, re.S):
+        slug, inner = block
+        name = re.search(r'alt="Achievement: ([^"]+)"', inner)
+        tier = re.search(r'achievement-tier-label[^>]*>\s*x(\d+)\s*<', inner)
+        if not name:
+            continue
+        level = int(tier.group(1)) if tier else 1
+        if slug not in found or level > found[slug]["tier"]:
+            found[slug] = {"slug": slug, "name": name.group(1).strip(), "tier": level}
+    if not found:  # markup changed: fall back to any "Achievement: …" image plus a nearby tier label
+        for m in re.finditer(r'alt="Achievement: ([^"]+)"', html):
+            name = m.group(1).strip()
+            slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+            tier = re.search(r'x(\d)\s*</span>', html[m.end():m.end() + 400])
+            level = int(tier.group(1)) if tier else 1
+            if slug not in found or level > found[slug]["tier"]:
+                found[slug] = {"slug": slug, "name": name, "tier": level}
+    if not found:
+        return cached
+    result = sorted(found.values(), key=lambda a: (-a["tier"], a["name"]))
+    ACHIEVEMENTS_CACHE.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    return result
 
 
 # ---------------------------------------------------------------- helpers
@@ -428,6 +483,40 @@ def facts_line(d):
     return "  ·  ".join(facts)
 
 
+TIER_COLORS = {1: "#8b949e", 2: "#d08b4a", 3: "#b8c4d0", 4: "#f5c518"}
+TIER_NAMES = {1: "", 2: "Bronze", 3: "Silver", 4: "Gold"}
+
+
+def render_achievements(items, c):
+    w = 860
+    if not items:
+        body = (section_label(32, 38, "ACHIEVEMENTS", c)
+                + f'<text x="32" y="76" font-size="14" fill="{c["text"]}">Achievements are listed on the GitHub profile and show up here after the next workflow run.</text>')
+        return frame(w, 106, c, body, "GitHub achievements")
+    col_w = (w - 64 - 16) / 2
+    rows = []
+    for i, a in enumerate(items):
+        x = 32 + (i % 2) * (col_w + 16)
+        y = 58 + (i // 2) * 58
+        tier = min(max(a.get("tier", 1), 1), 4)
+        ring = TIER_COLORS[tier]
+        initials = "".join(part[0] for part in a["name"].split()[:2]).upper()
+        info = ACHIEVEMENT_INFO.get(a["slug"], "")
+        tag = f"x{tier}" if tier > 1 else ""
+        rows.append(
+            f'<rect x="{x}" y="{y}" width="{col_w:.0f}" height="46" rx="12" fill="{c["chip"]}" stroke="{c["line"]}"/>'
+            f'<circle cx="{x + 25}" cy="{y + 23}" r="14" fill="{ring}" fill-opacity="0.16" stroke="{ring}" stroke-width="2"/>'
+            f'<text x="{x + 25}" y="{y + 27.5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="{ring}">{escape(initials)}</text>'
+            f'<text x="{x + 50}" y="{y + 20}" font-size="14" font-weight="600" fill="{c["title"]}">{escape(a["name"])}'
+            + (f'<tspan font-family="{MONO}" font-size="11.5" fill="{ring}">  {tag} {TIER_NAMES[tier]}</tspan>' if tag else "")
+            + f'</text>'
+            f'<text x="{x + 50}" y="{y + 36}" font-size="11.5" fill="{c["muted"]}">{escape(info)}</text>'
+        )
+    h = 58 + ((len(items) + 1) // 2) * 58 + 16
+    body = section_label(32, 38, "ACHIEVEMENTS", c) + "".join(rows)
+    return frame(w, h, c, body, "GitHub achievements: " + ", ".join(a["name"] for a in items))
+
+
 def render_card(p, data, c):
     w, h = 420, 236
     a = accent_for(p["accent"], c)
@@ -553,6 +642,8 @@ def main():
     for name, colors in THEMES.items():
         (OUT / f"stats-{name}.svg").write_text(render_stats(stats, colors), encoding="utf-8")
         (OUT / f"activity-{name}.svg").write_text(render_activity(stats, colors), encoding="utf-8")
+        (OUT / f"achievements-{name}.svg").write_text(
+            render_achievements(stats.get("achievements") or [], colors), encoding="utf-8")
         (OUT / f"stack-{name}.svg").write_text(render_stack(colors), encoding="utf-8")
         for p in PROJECTS:
             (OUT / "cards" / f"{p['repo']}-{name}.svg").write_text(

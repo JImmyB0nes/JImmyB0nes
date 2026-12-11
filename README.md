@@ -138,6 +138,11 @@ flowchart LR
   <img alt="GitHub statistics: release downloads, stars, projects, contributions and languages" src="assets/stats-light.svg" width="100%">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/achievements-dark.svg">
+  <img alt="GitHub achievements" src="assets/achievements-light.svg" width="100%">
+</picture>
+
 <br>
 
 ## 🧰 Stack
