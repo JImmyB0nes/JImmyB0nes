@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "pull-shark",
+    "name": "Pull Shark",
+    "tier": 2
+  },
+  {
+    "slug": "pair-extraordinaire",
+    "name": "Pair Extraordinaire",
+    "tier": 1
+  },
+  {
+    "slug": "quickdraw",
+    "name": "Quickdraw",
+    "tier": 1
+  },
+  {
+    "slug": "yolo",
+    "name": "YOLO",
+    "tier": 1
+  }
+]

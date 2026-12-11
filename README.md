@@ -98,7 +98,14 @@ ship it         →  an installable tool beats a perfect blog post
   </picture>
 </a>
 </td>
-<td width="50%"></td>
+<td width="50%">
+<a href="https://github.com/JImmyB0nes/TI-Monitor-Card">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/TI-Monitor-Card-dark.svg">
+    <img alt="TI-Monitor-Card — Dashboard-Karten fuer Home Assistant: TI-Monitor und TI-Monitor Praxen" src="assets/cards/TI-Monitor-Card-light.svg" width="100%">
+  </picture>
+</a>
+</td>
 </tr>
 </table>
 <!-- projects:end -->

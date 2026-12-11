@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 168" width="420" height="168" role="img" aria-label="TI-Monitor-Card – Dashboard-Karten fuer Home Assistant: TI-Monitor und TI-Monitor Praxen">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#0d1117"/></linearGradient>
+<radialGradient id="g" cx="420" cy="0" r="231.00000000000003" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f1e05a" stop-opacity="0.22"/><stop offset="1" stop-color="#f1e05a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x=".5" y=".5" width="419" height="167" rx="16" fill="url(#bg)" stroke="#262c36"/>
+<rect x=".5" y=".5" width="419" height="167" rx="16" fill="url(#g)"/>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Helvetica,Arial,sans-serif">
+<rect x="24" y="22" width="32" height="32" rx="9" fill="#f1e05a" fill-opacity="0.14" stroke="#f1e05a" stroke-opacity="0.35"/><g transform="translate(40,38) scale(0.85)"><polyline points="-4,-6 -10,0 -4,6" fill="none" stroke="#f1e05a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="4,-6 10,0 4,6" fill="none" stroke="#f1e05a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="68" y="33" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#f1e05a">JAVASCRIPT</text><text x="68" y="53" font-size="17" font-weight="700" letter-spacing="-0.2" fill="#e6edf3">TI-Monitor-Card</text><text x="396" y="53" text-anchor="end" font-size="16" fill="#6e7681">↗</text><text x="24" y="88" font-size="13" fill="#8b949e">Dashboard-Karten fuer Home Assistant: TI-Monitor und</text><text x="24" y="107" font-size="13" fill="#8b949e">TI-Monitor Praxen</text><line x1="24" y1="130" x2="396" y2="130" stroke="#262c36"/><text x="24" y="152" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" fill="#6e7681">card-1.4.0  ·  3 downloads  ·  updated Nov 2026</text>
+</g>
+</svg>
