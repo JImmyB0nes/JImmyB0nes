@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 220" width="860" height="220" role="img" aria-label="GitHub statistics for JImmyB0nes">
+<defs><clipPath id="bar"><rect x="440" y="70" width="380" height="10" rx="5"/></clipPath></defs>
+<rect x=".5" y=".5" width="859" height="219" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<text x="32" y="36" font-size="12" font-weight="600" letter-spacing="1.5" fill="#ea580c">AT A GLANCE</text>
+<text x="440" y="36" font-size="12" font-weight="600" letter-spacing="1.5" fill="#ea580c">LANGUAGES</text>
+<line x1="408" y1="28" x2="408" y2="192" stroke="#d0d7de"/>
+<text x="32" y="74" font-size="30" font-weight="700" fill="#1f2328">–</text><text x="32" y="96" font-size="13" fill="#57606a">Release downloads</text><text x="222" y="74" font-size="30" font-weight="700" fill="#1f2328">–</text><text x="222" y="96" font-size="13" fill="#57606a">Stars</text><text x="32" y="152" font-size="30" font-weight="700" fill="#1f2328">–</text><text x="32" y="174" font-size="13" fill="#57606a">Public projects</text><text x="222" y="152" font-size="30" font-weight="700" fill="#1f2328">–</text><text x="222" y="174" font-size="13" fill="#57606a">Contributions, last year</text>
+<rect x="440" y="70" width="380" height="10" rx="5" fill="#eaeef2"/>
+<g clip-path="url(#bar)"></g>
+<text x="440" y="114" font-size="13" fill="#57606a">No language data yet</text>
+</g>
+</svg>

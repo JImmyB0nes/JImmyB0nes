@@ -152,15 +152,10 @@ flowchart LR
   <img src="https://streak-stats.demolab.com?user=JImmyB0nes&theme=github-dark-blue&hide_border=true&background=0d1117&ring=58a6ff&fire=f5c518&currStreakLabel=58a6ff" alt="GitHub streak" width="100%">
 </p>
 
-<details>
-<summary><b>More stats</b></summary>
-<br>
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=JImmyB0nes&show_icons=true&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=3fb950&text_color=c9d1d9&count_private=true&include_all_commits=true&rank_icon=github" alt="GitHub stats" height="170">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=JImmyB0nes&layout=compact&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&langs_count=8" alt="Top languages" height="170">
-</p>
-<sub>Stats cards are served by <a href="https://github.com/anuraghazra/github-readme-stats">github-readme-stats</a> and <a href="https://github.com/DenverCoder1/github-readme-streak-stats">streak-stats</a> — if one is blank, the service is having a bad day, not the README.</sub>
-</details>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+  <img alt="GitHub statistics: release downloads, stars, projects, contributions and languages" src="assets/stats-light.svg" width="100%">
+</picture>
 
 <br>
 
