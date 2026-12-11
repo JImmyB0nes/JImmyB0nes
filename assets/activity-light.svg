@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 120" width="860" height="120" role="img" aria-label="Contribution activity">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8fa"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+
+</defs>
+<rect x=".5" y=".5" width="859" height="119" rx="16" fill="url(#bg)" stroke="#d8dee4"/>
+
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Helvetica,Arial,sans-serif">
+<text x="32" y="38" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#0969da">ACTIVITY</text><text x="32" y="80" font-size="14" fill="#59636e">Contribution data appears after the next workflow run.</text>
+</g>
+</svg>
