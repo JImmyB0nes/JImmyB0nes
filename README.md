@@ -67,15 +67,41 @@ ship it         →  an installable tool beats a perfect blog post
 </tr>
 </table>
 
-<details>
-<summary><b>More projects</b></summary>
-<br>
+### More projects
 
-- **[envertech_solar](https://github.com/JImmyB0nes/envertech_solar)** — cloud companion to Envertech_local: production, income and CO₂ savings from the Envertech Solar Portal in your energy dashboard
-- **[KeePass-DarkMode](https://github.com/JImmyB0nes/KeePass-DarkMode)** — dark theme and full colour customisation for KeePass 2, because 2 AM exists
-- **[TI-Monitor](https://github.com/JImmyB0nes/TI-Monitor)** — *legacy* predecessor of TI-Lage Monitor, kept for reference and old installs
-
-</details>
+<!-- projects:start -->
+<table>
+<tr>
+<td width="50%">
+<a href="https://github.com/JImmyB0nes/envertech_solar">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/envertech_solar-dark.svg">
+    <img alt="envertech_solar — Production, income and CO₂ savings from the Envertech Solar Portal, wired into your energy dashboard." src="assets/cards/envertech_solar-light.svg" width="100%">
+  </picture>
+</a>
+</td>
+<td width="50%">
+<a href="https://github.com/JImmyB0nes/KeePass-DarkMode">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/KeePass-DarkMode-dark.svg">
+    <img alt="KeePass-DarkMode — Dark theme and full colour customisation for KeePass 2. Password managers shouldn't burn retinas at 2 AM." src="assets/cards/KeePass-DarkMode-light.svg" width="100%">
+  </picture>
+</a>
+</td>
+</tr>
+<tr>
+<td width="50%">
+<a href="https://github.com/JImmyB0nes/TI-Monitor">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/TI-Monitor-dark.svg">
+    <img alt="TI-Monitor — Predecessor of TI-Lage Monitor with the same connector monitoring core, kept for reference and old installs." src="assets/cards/TI-Monitor-light.svg" width="100%">
+  </picture>
+</a>
+</td>
+<td width="50%"></td>
+</tr>
+</table>
+<!-- projects:end -->
 
 <br>
 

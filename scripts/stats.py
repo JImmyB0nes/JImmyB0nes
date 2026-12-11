@@ -63,6 +63,18 @@ PROJECTS = [
          tags=["Python", "HACS", "Webhooks"]),
 ]
 
+# Further projects, rendered as compact cards. Any other public repo found by the API
+# is added automatically with its GitHub description.
+EXTRAS = [
+    dict(repo="envertech_solar", title="envertech_solar", kind="SOLAR · CLOUD COMPANION", accent="#f5c518", icon="cloud",
+         desc="Production, income and CO₂ savings from the Envertech Solar Portal, wired into your energy dashboard."),
+    dict(repo="KeePass-DarkMode", title="KeePass-DarkMode", kind="WINDOWS · C# PLUGIN", accent="#58a6ff", icon="key",
+         desc="Dark theme and full colour customisation for KeePass 2. Password managers shouldn't burn retinas at 2 AM."),
+    dict(repo="TI-Monitor", title="TI-Monitor", kind="LEGACY · HEALTHCARE IT", accent="#8b949e", icon="pulse",
+         desc="Predecessor of TI-Lage Monitor with the same connector monitoring core, kept for reference and old installs."),
+]
+SKIP_REPOS = {USER.lower()}
+
 STACK = [
     ("LANGUAGES", [("Python", "#3572A5"), ("C#", "#178600"), ("TypeScript", "#3178c6"), ("PHP", "#4F5D95")]),
     ("HOME & ENERGY", [("Home Assistant", "#41BDF5"), ("MQTT", "#a371f7"), ("Node-RED", "#e5484d"), ("Grafana", "#F46800")]),
@@ -98,21 +110,28 @@ def paged(path):
 
 def collect():
     user = api(f"/users/{USER}")
-    repos = [r for r in paged(f"/users/{USER}/repos?type=owner") if not r["fork"] and not r["archived"]]
+    owned = [r for r in paged(f"/users/{USER}/repos?type=owner") if not r["fork"] and not r.get("private")]
+    repos = [r for r in owned if not r["archived"]]
     languages, downloads, projects = {}, 0, {}
-    for repo in repos:
-        for name, size in api(f"/repos/{repo['full_name']}/languages").items():
-            if name not in SKIP_LANGS:
-                languages[name] = languages.get(name, 0) + size
+    for repo in owned:
+        if not repo["archived"]:
+            for name, size in api(f"/repos/{repo['full_name']}/languages").items():
+                if name not in SKIP_LANGS:
+                    languages[name] = languages.get(name, 0) + size
         releases = list(paged(f"/repos/{repo['full_name']}/releases"))
         repo_downloads = sum(a.get("download_count", 0) for r in releases for a in r.get("assets", []))
-        downloads += repo_downloads
+        if not repo["archived"]:
+            downloads += repo_downloads
         published = [r for r in releases if not r.get("draft") and not r.get("prerelease")]
         projects[repo["name"].lower()] = {
             "stars": repo["stargazers_count"],
             "downloads": repo_downloads,
             "version": published[0]["tag_name"] if published else None,
             "pushed": repo.get("pushed_at"),
+            "name": repo["name"],
+            "description": repo.get("description") or "",
+            "language": repo.get("language"),
+            "archived": repo["archived"],
         }
 
     calendar = None
@@ -216,6 +235,12 @@ ICONS = {
               'stroke="{a}" stroke-width="2" stroke-linejoin="round"/>'
               '<polyline points="-3.5,0.5 -0.8,3.2 4,-2.5" fill="none" stroke="{a}" stroke-width="2" '
               'stroke-linecap="round" stroke-linejoin="round"/>',
+    "cloud": '<path d="M-6 6 H6 C9.5 6 11 3.5 11 1 C11 -2 8.5 -4 6 -3.6 C5 -7 2 -9 -1.5 -8.5 C-5 -8 -7 -5 -7 -2 '
+             'C-9.5 -1.5 -11 0.5 -11 2.5 C-11 4.8 -9 6 -6 6 Z" fill="none" stroke="{a}" stroke-width="2" stroke-linejoin="round"/>',
+    "key": '<circle cx="-4.5" cy="0" r="5" fill="none" stroke="{a}" stroke-width="2"/>'
+           '<path d="M0.5 0 H11 M7 0 V4 M10 0 V3" fill="none" stroke="{a}" stroke-width="2" stroke-linecap="round"/>',
+    "code": '<polyline points="-4,-6 -10,0 -4,6" fill="none" stroke="{a}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<polyline points="4,-6 10,0 4,6" fill="none" stroke="{a}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     "bolt": '<path d="M2 -10 L-6 2 H0 L-2 10 L6 -2 H0 Z" fill="none" stroke="{a}" stroke-width="2" '
             'stroke-linejoin="round"/>',
 }
@@ -383,12 +408,29 @@ def render_stack(c):
     return frame(w, int(h), c, "".join(parts), "Toolbox")
 
 
-LIGHT_ACCENTS = {"#f5c518": "#9a6700", "#3fb950": "#1a7f37", "#a371f7": "#8250df", "#58a6ff": "#0969da"}
+LIGHT_ACCENTS = {"#f5c518": "#9a6700", "#3fb950": "#1a7f37", "#a371f7": "#8250df", "#58a6ff": "#0969da",
+                 "#8b949e": "#59636e"}
+
+
+def accent_for(color, c):
+    return color if c["bg"] != "#ffffff" else LIGHT_ACCENTS.get(color, color)
+
+
+def facts_line(d):
+    facts = []
+    if d.get("version"):
+        facts.append(d["version"])
+    if d.get("downloads"):
+        facts.append(f"{number(d['downloads'])} downloads")
+    if d.get("stars"):
+        facts.append(f"★ {d['stars']}")
+    facts.append(f"updated {month_year(d.get('pushed'))}")
+    return "  ·  ".join(facts)
 
 
 def render_card(p, data, c):
     w, h = 420, 236
-    a = p["accent"] if c["bg"] != "#ffffff" else LIGHT_ACCENTS.get(p["accent"], p["accent"])
+    a = accent_for(p["accent"], c)
     d = data.get(p["repo"].lower(), {})
     icon = ICONS[p["icon"]].replace("{a}", a)
     desc = wrap(p["desc"], 52)[:3]
@@ -426,6 +468,79 @@ def render_card(p, data, c):
     return frame(w, h, c, body, f"{p['title']} – {p['desc']}", accent=a, glow_at=(w, 0))
 
 
+def render_mini(p, d, c):
+    w, h = 420, 168
+    a = accent_for(p["accent"], c)
+    icon = ICONS[p["icon"]].replace("{a}", a)
+    desc = wrap(p["desc"], 54)[:2]
+    lines = "".join(f'<text x="24" y="{88 + i * 19}" font-size="13" fill="{c["text"]}">{escape(t)}</text>'
+                    for i, t in enumerate(desc))
+    body = (
+        f'<rect x="24" y="22" width="32" height="32" rx="9" fill="{a}" fill-opacity="0.14" stroke="{a}" stroke-opacity="0.35"/>'
+        f'<g transform="translate(40,38) scale(0.85)">{icon}</g>'
+        + section_label(68, 33, p["kind"], c, color=a)
+        + f'<text x="68" y="53" font-size="17" font-weight="700" letter-spacing="-0.2" fill="{c["title"]}">{escape(p["title"])}</text>'
+        + f'<text x="{w - 24}" y="53" text-anchor="end" font-size="16" fill="{c["muted"]}">↗</text>'
+        + lines
+        + f'<line x1="24" y1="{h - 38}" x2="{w - 24}" y2="{h - 38}" stroke="{c["line"]}"/>'
+        + f'<text x="24" y="{h - 16}" font-family="{MONO}" font-size="11" fill="{c["muted"]}">{escape(facts_line(d))}</text>'
+    )
+    return frame(w, h, c, body, f"{p['title']} – {p['desc']}", accent=a, glow_at=(w, 0))
+
+
+def extra_projects(stats):
+    """Curated extras first, then every other public repo the API returned."""
+    data = stats.get("projects", {})
+    known = {p["repo"].lower() for p in PROJECTS} | SKIP_REPOS
+    out = []
+    for p in EXTRAS:
+        known.add(p["repo"].lower())
+        if data and p["repo"].lower() not in data:
+            continue  # repo was renamed, deleted or made private
+        out.append(p)
+    auto = [d for key, d in data.items() if key not in known and d.get("name")]
+    auto.sort(key=lambda d: d.get("pushed") or "", reverse=True)
+    auto.sort(key=lambda d: (d.get("archived", False), -(d.get("stars") or 0)))
+    for d in auto:
+        lang = d.get("language")
+        out.append(dict(
+            repo=d["name"], title=d["name"],
+            kind=("ARCHIVED · " if d.get("archived") else "") + (lang.upper() if lang else "PROJECT"),
+            accent=LANG_COLORS.get(lang, "#58a6ff") if not d.get("archived") else "#8b949e",
+            icon="code", desc=d.get("description") or "No description yet."))
+    return out
+
+
+START, END = "<!-- projects:start -->", "<!-- projects:end -->"
+
+
+def readme_section(extras):
+    cells = []
+    for p in extras:
+        cells.append(
+            f'<td width="50%">\n<a href="https://github.com/{USER}/{p["repo"]}">\n  <picture>\n'
+            f'    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/{p["repo"]}-dark.svg">\n'
+            f'    <img alt="{escape(p["title"])} — {escape(p["desc"])}" src="assets/cards/{p["repo"]}-light.svg" width="100%">\n'
+            f'  </picture>\n</a>\n</td>')
+    rows = []
+    for i in range(0, len(cells), 2):
+        pair = cells[i:i + 2]
+        if len(pair) == 1:
+            pair.append('<td width="50%"></td>')
+        rows.append("<tr>\n" + "\n".join(pair) + "\n</tr>")
+    return f"{START}\n<table>\n" + "\n".join(rows) + f"\n</table>\n{END}"
+
+
+def update_readme(extras):
+    path = OUT.parent / "README.md"
+    text = path.read_text(encoding="utf-8")
+    if START not in text or END not in text:
+        return
+    head, rest = text.split(START, 1)
+    _, tail = rest.split(END, 1)
+    path.write_text(head + readme_section(extras) + tail, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -434,6 +549,7 @@ def main():
     else:
         stats = collect()
     (OUT / "cards").mkdir(parents=True, exist_ok=True)
+    extras = extra_projects(stats)
     for name, colors in THEMES.items():
         (OUT / f"stats-{name}.svg").write_text(render_stats(stats, colors), encoding="utf-8")
         (OUT / f"activity-{name}.svg").write_text(render_activity(stats, colors), encoding="utf-8")
@@ -441,6 +557,14 @@ def main():
         for p in PROJECTS:
             (OUT / "cards" / f"{p['repo']}-{name}.svg").write_text(
                 render_card(p, stats.get("projects", {}), colors), encoding="utf-8")
+        for p in extras:
+            (OUT / "cards" / f"{p['repo']}-{name}.svg").write_text(
+                render_mini(p, stats.get("projects", {}).get(p["repo"].lower(), {}), colors), encoding="utf-8")
+    keep = {f"{p['repo']}-{t}.svg" for p in PROJECTS + extras for t in THEMES}
+    for old in (OUT / "cards").glob("*.svg"):
+        if old.name not in keep:
+            old.unlink()
+    update_readme(extras)
 
 
 if __name__ == "__main__":
