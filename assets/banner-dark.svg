@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300" role="img" aria-label="JImmyB0nes – Solar, Home Assistant, Self-Hosting">
+<defs>
+<radialGradient id="g1" cx="85%" cy="30%" r="55%"><stop offset="0" stop-color="#f97316" stop-opacity="0.28"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx="70%" cy="100%" r="50%"><stop offset="0" stop-color="#58a6ff" stop-opacity="0.28"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#58a6ff"/><stop offset="1" stop-color="#3fb950"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f5c518"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#21262d"/></pattern>
+<clipPath id="r"><rect width="1280" height="300" rx="16"/></clipPath>
+<style>
+.orbit{transform-origin:1010px 150px;animation:spin 60s linear infinite}
+.pulse{animation:pulse 3s ease-in-out infinite}
+.flow{stroke-dasharray:6 10;animation:flow 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@media (prefers-reduced-motion:reduce){.orbit,.pulse,.flow{animation:none}}
+</style>
+</defs>
+<g clip-path="url(#r)">
+<rect width="1280" height="300" fill="#0d1117"/>
+<rect x="640" width="640" height="300" fill="url(#dots)" opacity=".7"/>
+<rect width="1280" height="300" fill="url(#g1)"/>
+<rect width="1280" height="300" fill="url(#g2)"/>
+
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<text x="72" y="118" font-size="20" font-weight="600" fill="#f97316" letter-spacing="3">LOCAL-FIRST BUILDER</text>
+<text x="70" y="178" font-size="64" font-weight="800" fill="#e6edf3" letter-spacing="-1.5">JImmyB0nes</text>
+<rect x="72" y="200" width="120" height="4" rx="2" fill="url(#bar)"/>
+<text x="72" y="244" font-size="22" fill="#8b949e">Solar · Home Assistant · Self-Hosting</text>
+</g>
+
+<g>
+<circle cx="1010" cy="150" r="104" fill="none" stroke="#21262d" stroke-width="1.5"/>
+<circle cx="1010" cy="150" r="66" fill="none" stroke="#21262d" stroke-width="1.5"/>
+<g class="orbit">
+<circle cx="1114" cy="150" r="7" fill="#58a6ff"/>
+<circle cx="944" cy="150" r="5" fill="#3fb950"/>
+<circle cx="1010" cy="46" r="5" fill="#f97316"/>
+</g>
+<circle cx="1010" cy="150" r="34" fill="url(#sun)"/>
+<circle class="pulse" cx="1010" cy="150" r="44" fill="none" stroke="#f97316" stroke-width="2" opacity=".7"/>
+<path class="flow" d="M1114 150 C1170 150 1180 230 1230 236" fill="none" stroke="#58a6ff" stroke-width="2"/>
+<path d="M1218 252 v-22 l14 -12 l14 12 v22 z" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+<rect x="1227" y="238" width="10" height="14" rx="1" fill="#3fb950" opacity=".8"/>
+</g>
+</g>
+<rect x=".5" y=".5" width="1279" height="299" rx="16" fill="none" stroke="#21262d"/>
+</svg>
