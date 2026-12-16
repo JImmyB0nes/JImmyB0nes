@@ -99,6 +99,24 @@ ship it         →  an installable tool beats a perfect blog post
 </a>
 </td>
 <td width="50%">
+<a href="https://github.com/JImmyB0nes/opnsense-theme-jimmybones">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/opnsense-theme-jimmybones-dark.svg">
+    <img alt="opnsense-theme-jimmybones — No description yet." src="assets/cards/opnsense-theme-jimmybones-light.svg" width="100%">
+  </picture>
+</a>
+</td>
+</tr>
+<tr>
+<td width="50%">
+<a href="https://github.com/JImmyB0nes/OVH-DynHost-Updater">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/OVH-DynHost-Updater-dark.svg">
+    <img alt="OVH-DynHost-Updater — Automatic OVH DynHost Updater for Windows Server - checks the public IPv4 address every 10 minutes and updates the DynHost hostname" src="assets/cards/OVH-DynHost-Updater-light.svg" width="100%">
+  </picture>
+</a>
+</td>
+<td width="50%">
 <a href="https://github.com/JImmyB0nes/TI-Monitor-Card">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/cards/TI-Monitor-Card-dark.svg">
