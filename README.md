@@ -81,6 +81,24 @@ ship it         →  an installable tool beats a perfect blog post
 </a>
 </td>
 <td width="50%">
+<a href="https://github.com/JImmyB0nes/opnsense-theme-jimmybones">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/opnsense-theme-jimmybones-dark.svg">
+    <img alt="OPNsense Theme JimmyBones — Modern dark and light theme for the OPNsense web GUI: live stats, colour-coded firewall rules and a phone layout." src="assets/cards/opnsense-theme-jimmybones-light.svg" width="100%">
+  </picture>
+</a>
+</td>
+</tr>
+<tr>
+<td width="50%">
+<a href="https://github.com/JImmyB0nes/OVH-DynHost-Updater">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/OVH-DynHost-Updater-dark.svg">
+    <img alt="OVH-DynHost-Updater — Keeps an OVH DynHost record in sync with your public IPv4 every 10 minutes. Credentials stored AES-256 encrypted." src="assets/cards/OVH-DynHost-Updater-light.svg" width="100%">
+  </picture>
+</a>
+</td>
+<td width="50%">
 <a href="https://github.com/JImmyB0nes/KeePass-DarkMode">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/cards/KeePass-DarkMode-dark.svg">
@@ -91,36 +109,18 @@ ship it         →  an installable tool beats a perfect blog post
 </tr>
 <tr>
 <td width="50%">
+<a href="https://github.com/JImmyB0nes/TI-Monitor-Card">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/TI-Monitor-Card-dark.svg">
+    <img alt="TI-Monitor-Card — Lovelace dashboard cards that bring TI-Monitor and TI-Monitor Praxen status into Home Assistant." src="assets/cards/TI-Monitor-Card-light.svg" width="100%">
+  </picture>
+</a>
+</td>
+<td width="50%">
 <a href="https://github.com/JImmyB0nes/TI-Monitor">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/cards/TI-Monitor-dark.svg">
     <img alt="TI-Monitor — Predecessor of TI-Lage Monitor with the same connector monitoring core, kept for reference and old installs." src="assets/cards/TI-Monitor-light.svg" width="100%">
-  </picture>
-</a>
-</td>
-<td width="50%">
-<a href="https://github.com/JImmyB0nes/opnsense-theme-jimmybones">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/opnsense-theme-jimmybones-dark.svg">
-    <img alt="opnsense-theme-jimmybones — No description yet." src="assets/cards/opnsense-theme-jimmybones-light.svg" width="100%">
-  </picture>
-</a>
-</td>
-</tr>
-<tr>
-<td width="50%">
-<a href="https://github.com/JImmyB0nes/OVH-DynHost-Updater">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/OVH-DynHost-Updater-dark.svg">
-    <img alt="OVH-DynHost-Updater — Automatic OVH DynHost Updater for Windows Server - checks the public IPv4 address every 10 minutes and updates the DynHost hostname" src="assets/cards/OVH-DynHost-Updater-light.svg" width="100%">
-  </picture>
-</a>
-</td>
-<td width="50%">
-<a href="https://github.com/JImmyB0nes/TI-Monitor-Card">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/TI-Monitor-Card-dark.svg">
-    <img alt="TI-Monitor-Card — Dashboard-Karten fuer Home Assistant: TI-Monitor und TI-Monitor Praxen" src="assets/cards/TI-Monitor-Card-light.svg" width="100%">
   </picture>
 </a>
 </td>
