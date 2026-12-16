@@ -69,8 +69,14 @@ PROJECTS = [
 EXTRAS = [
     dict(repo="envertech_solar", title="envertech_solar", kind="SOLAR · CLOUD COMPANION", accent="#f5c518", icon="cloud",
          desc="Production, income and CO₂ savings from the Envertech Solar Portal, wired into your energy dashboard."),
+    dict(repo="opnsense-theme-jimmybones", title="OPNsense Theme JimmyBones", kind="FIREWALL · OPNSENSE PLUGIN", accent="#ff6a33", icon="palette",
+         desc="Modern dark and light theme for the OPNsense web GUI: live stats, colour-coded firewall rules and a phone layout."),
+    dict(repo="OVH-DynHost-Updater", title="OVH-DynHost-Updater", kind="WINDOWS SERVER · DNS", accent="#3fb950", icon="globe",
+         desc="Keeps an OVH DynHost record in sync with your public IPv4 every 10 minutes. Credentials stored AES-256 encrypted."),
     dict(repo="KeePass-DarkMode", title="KeePass-DarkMode", kind="WINDOWS · C# PLUGIN", accent="#58a6ff", icon="key",
          desc="Dark theme and full colour customisation for KeePass 2. Password managers shouldn't burn retinas at 2 AM."),
+    dict(repo="TI-Monitor-Card", title="TI-Monitor-Card", kind="HOME ASSISTANT · DASHBOARD", accent="#3fb950", icon="pulse",
+         desc="Lovelace dashboard cards that bring TI-Monitor and TI-Monitor Praxen status into Home Assistant."),
     dict(repo="TI-Monitor", title="TI-Monitor", kind="LEGACY · HEALTHCARE IT", accent="#8b949e", icon="pulse",
          desc="Predecessor of TI-Lage Monitor with the same connector monitoring core, kept for reference and old installs."),
 ]
@@ -296,6 +302,13 @@ ICONS = {
            '<path d="M0.5 0 H11 M7 0 V4 M10 0 V3" fill="none" stroke="{a}" stroke-width="2" stroke-linecap="round"/>',
     "code": '<polyline points="-4,-6 -10,0 -4,6" fill="none" stroke="{a}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
             '<polyline points="4,-6 10,0 4,6" fill="none" stroke="{a}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    "globe": '<circle cx="0" cy="0" r="10" fill="none" stroke="{a}" stroke-width="2"/>'
+             '<ellipse cx="0" cy="0" rx="4.5" ry="10" fill="none" stroke="{a}" stroke-width="2"/>'
+             '<line x1="-10" y1="0" x2="10" y2="0" stroke="{a}" stroke-width="2"/>',
+    "palette": '<path d="M0 -10 C-6 -10 -10 -5.5 -10 0 C-10 5.5 -5.5 10 0 10 C2 10 3 8.8 3 7.3 C3 5.4 1.6 4.6 3.2 3.4 '
+               'C4.2 2.6 6 3 7.5 3 C9 3 10 1.8 10 0 C10 -5.5 5.5 -10 0 -10 Z" fill="none" stroke="{a}" stroke-width="2" '
+               'stroke-linejoin="round"/><circle cx="-4.5" cy="-2" r="1.6" fill="{a}"/><circle cx="-1" cy="-6" r="1.6" fill="{a}"/>'
+               '<circle cx="4" cy="-4.5" r="1.6" fill="{a}"/>',
     "bolt": '<path d="M2 -10 L-6 2 H0 L-2 10 L6 -2 H0 Z" fill="none" stroke="{a}" stroke-width="2" '
             'stroke-linejoin="round"/>',
 }
@@ -464,7 +477,7 @@ def render_stack(c):
 
 
 LIGHT_ACCENTS = {"#f5c518": "#9a6700", "#3fb950": "#1a7f37", "#a371f7": "#8250df", "#58a6ff": "#0969da",
-                 "#8b949e": "#59636e"}
+                 "#8b949e": "#59636e", "#ff6a33": "#c2410c"}
 
 
 def accent_for(color, c):
@@ -558,10 +571,13 @@ def render_card(p, data, c):
 
 
 def render_mini(p, d, c):
-    w, h = 420, 168
+    w, h = 420, 188
     a = accent_for(p["accent"], c)
     icon = ICONS[p["icon"]].replace("{a}", a)
-    desc = wrap(p["desc"], 54)[:2]
+    desc = wrap(p["desc"], 54)
+    if len(desc) > 3:
+        desc = desc[:3]
+        desc[2] = desc[2].rstrip(" .,;:-") + "…"
     lines = "".join(f'<text x="24" y="{88 + i * 19}" font-size="13" fill="{c["text"]}">{escape(t)}</text>'
                     for i, t in enumerate(desc))
     body = (
