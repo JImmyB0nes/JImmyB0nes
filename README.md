@@ -125,6 +125,17 @@ ship it         →  an installable tool beats a perfect blog post
 </a>
 </td>
 </tr>
+<tr>
+<td width="50%">
+<a href="https://github.com/JImmyB0nes/DynDNS-Updater">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/DynDNS-Updater-dark.svg">
+    <img alt="DynDNS-Updater — Automatic DynDNS updates: the Windows Server checks its public IPv4 address every 10 minutes and updates the DynDNS hostname automatically when the IP changes. Credentials are stored encrypted." src="assets/cards/DynDNS-Updater-light.svg" width="100%">
+  </picture>
+</a>
+</td>
+<td width="50%"></td>
+</tr>
 </table>
 <!-- projects:end -->
 

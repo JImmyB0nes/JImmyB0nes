@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 188" width="420" height="188" role="img" aria-label="DynDNS-Updater – Automatic DynDNS updates: the Windows Server checks its public IPv4 address every 10 minutes and updates the DynDNS hostname automatically when the IP changes. Credentials are stored encrypted.">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8fa"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<radialGradient id="g" cx="420" cy="0" r="231.00000000000003" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5391FE" stop-opacity="0.14"/><stop offset="1" stop-color="#5391FE" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x=".5" y=".5" width="419" height="187" rx="16" fill="url(#bg)" stroke="#d8dee4"/>
+<rect x=".5" y=".5" width="419" height="187" rx="16" fill="url(#g)"/>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Helvetica,Arial,sans-serif">
+<rect x="24" y="22" width="32" height="32" rx="9" fill="#5391FE" fill-opacity="0.14" stroke="#5391FE" stroke-opacity="0.35"/><g transform="translate(40,38) scale(0.85)"><polyline points="-4,-6 -10,0 -4,6" fill="none" stroke="#5391FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="4,-6 10,0 4,6" fill="none" stroke="#5391FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="68" y="33" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#5391FE">POWERSHELL</text><text x="68" y="53" font-size="17" font-weight="700" letter-spacing="-0.2" fill="#1f2328">DynDNS-Updater</text><text x="396" y="53" text-anchor="end" font-size="16" fill="#818b98">↗</text><text x="24" y="88" font-size="13" fill="#59636e">Automatic DynDNS updates: the Windows Server checks</text><text x="24" y="107" font-size="13" fill="#59636e">its public IPv4 address every 10 minutes and updates</text><text x="24" y="126" font-size="13" fill="#59636e">the DynDNS hostname automatically when the IP changes…</text><line x1="24" y1="150" x2="396" y2="150" stroke="#d8dee4"/><text x="24" y="172" font-family="'JetBrains Mono','Cascadia Code',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" fill="#818b98">v1.0.0  ·  updated Dec 2026</text>
+</g>
+</svg>
