@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - scripts/stats.py
+      - scripts/glyphs.json
       - .github/workflows/stats.yml
 
 permissions:
@@ -21,7 +22,7 @@ jobs:
   stats:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Generate stats cards
         run: python3 scripts/stats.py
         env:
