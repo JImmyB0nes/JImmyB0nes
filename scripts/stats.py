@@ -41,7 +41,7 @@ THEMES = {
     "dark": dict(card="#16181d", raise_="#1f2228", line="#2b2e36", title="#f4f1ee", text="#abadb4", muted="#878a92",
                  ember="#ff6a33", amber="#ffb066", soft=0.13, ink="#16181d"),
     "light": dict(card="#fdfcfb", raise_="#f4f0ed", line="#e2dcd7", title="#1d1b1a", text="#56524f", muted="#76716d",
-                  ember="#c2410c", amber="#e07b2e", soft=0.10, ink="#ffffff"),
+                  ember="#b83300", amber="#e07b2e", soft=0.10, ink="#ffffff"),
 }
 
 # Large cards. Text is curated, numbers come from the API.
