@@ -24,7 +24,7 @@
 <circle cx="690" cy="40" r="25" fill="#f4f0ed" stroke="#e2dcd7" stroke-width="1.500"/>
 <g transform="translate(690 40) scale(0.95)" fill="none" stroke="#1d1b1a" stroke-width="2.11" stroke-linecap="round" stroke-linejoin="round"><path d="M0-10l8 3.5V0c0 5.5-3.5 8.5-8 10.5C-4.5 8.5-8 5.5-8 0v-6.5z"/></g>
 <circle cx="802" cy="98" r="25" fill="#f4f0ed" stroke="#e2dcd7" stroke-width="1.500"/>
-<g transform="translate(802 98) scale(0.95)" fill="none" stroke="#1d1b1a" stroke-width="2.11" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-8h20V5H-2l-5 5V5h-3z"/></g>
+<g transform="translate(802 98) scale(0.95)" fill="none" stroke="#1d1b1a" stroke-width="2.11" stroke-linecap="round" stroke-linejoin="round"><circle cx="-5" r="5"/><path d="M0 0h11M7 0v4"/></g>
 <circle cx="796" cy="214" r="25" fill="#f4f0ed" stroke="#e2dcd7" stroke-width="1.500"/>
 <g transform="translate(796 214) scale(0.95)" fill="none" stroke="#1d1b1a" stroke-width="2.11" stroke-linecap="round" stroke-linejoin="round"><rect x="-10" y="-9" width="20" height="8" rx="2"/><rect x="-10" y="2" width="20" height="8" rx="2"/><path d="M-6-5h.1M-6 6h.1"/></g>
 <circle cx="664" cy="260" r="25" fill="#f4f0ed" stroke="#e2dcd7" stroke-width="1.500"/>
