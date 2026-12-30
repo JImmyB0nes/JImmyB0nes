@@ -1,6 +1,6 @@
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/banner-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img alt="JImmyB0nes. Solar, smart home, firewall and practice IT, running locally." src="assets/banner-light.svg" width="100%"></picture>
 
-I write software for things that usually phone home: solar inverters, smart homes, chat, and IT in medical practices. If the vendor offers no local interface, I read the protocol off the wire and build one.
+I write software for things that usually phone home: solar inverters, smart homes and IT in medical practices. If the vendor offers no local interface, I read the protocol off the wire and build one.
 
 **[jimmybones.de](https://jimmybones.de)** has guides, scripts and live data from the homelab. **[git.jimmybones.de](https://git.jimmybones.de/jimmybones)** mirrors the repositories.
 
@@ -31,7 +31,7 @@ I write software for things that usually phone home: solar inverters, smart home
 
 ## How it fits together
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/flow-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/flow-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg"><img alt="Data flow: microinverters, the Envertech portal, openGym and the TI connector feed Home Assistant through their integrations; Home Assistant feeds the dashboards. Enigma 3 talks to a self-hosted SecureChat server with end-to-end encryption." src="assets/flow-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/flow-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/flow-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg"><img alt="Data flow: microinverters, the Envertech portal, openGym and the TI connector feed Home Assistant through their integrations; Home Assistant feeds the dashboards." src="assets/flow-light.svg" width="100%"></picture>
 
 ## Right now
 

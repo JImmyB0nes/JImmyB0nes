@@ -50,10 +50,10 @@ PROJECTS = [
          desc="Power, yield and earnings from Envertech microinverters, read over local TCP. Nothing leaves the LAN."),
     dict(repo="opnsense-theme-jimmybones", title="JimmyBones for OPNsense", sub="Firewall GUI theme and plugin", art="dash",
          desc="Three dark palettes, a light mode, 18 dashboard widgets and a phone layout for the OPNsense web GUI."),
-    dict(repo="SecureChat-App", title="Enigma 3", sub="Windows, Linux and Android client", art="chat",
-         desc="End-to-end encrypted messages, calls and shared rooms on a SecureChat server you run yourself."),
     dict(repo="TILageMonitor", title="TI-Lage Monitor", sub="Windows tray app for medical practices", art="pulse",
          desc="Shows the gematik TI status and your local connector, with 14 days of history. No login needed."),
+    dict(repo="TI-Monitor", title="TI-Monitor", sub="Control centre for the TI connector", art="connector",
+         desc="Watches VPN, cards, PIN status and certificates of a practice, with toasts and MQTT for Home Assistant."),
     dict(repo="OpenGym-HomeAssistant", title="openGym for Home Assistant", sub="Integration in the HACS store", art="gym",
          desc="Workouts, personal records and muscle balance from a self-hosted openGym, ready for automations."),
     dict(repo="KeePass-DarkMode", title="KeePass DarkMode", sub="Plugin for KeePass 2", art="keys",
@@ -64,8 +64,6 @@ PROJECTS = [
 EXTRAS = [
     dict(repo="envertech_solar", title="Envertech Solar", icon="cloud",
          desc="Yield, income and CO₂ savings from the Envertech portal in Home Assistant."),
-    dict(repo="TI-Monitor", title="TI-Monitor", icon="pulse",
-         desc="Connector, VPN, cards and certificates in the Windows tray, with MQTT."),
     dict(repo="TI-Monitor-Card", title="TI-Monitor Card", icon="tiles",
          desc="Two Home Assistant dashboard cards for one practice or many."),
     dict(repo="DynDNS-Updater", title="DynDNS Updater", icon="globe",
@@ -309,7 +307,6 @@ ICONS = {
     "sun": '<circle r="5"/><path d="M0-11v2M0 9v2M-11 0h2M9 0h2M-7.8-7.8l1.4 1.4M6.4 6.4l1.4 1.4M-7.8 7.8l1.4-1.4M6.4-6.4l1.4-1.4"/>',
     "pulse": '<path d="M-11 1h6l3-8 4 15 3-10 2 3h4"/>',
     "shield": '<path d="M0-10l8 3.5V0c0 5.5-3.5 8.5-8 10.5C-4.5 8.5-8 5.5-8 0v-6.5z"/>',
-    "chat": '<path d="M-10-8h20V5H-2l-5 5V5h-3z"/>',
     "cloud": '<path d="M-6 7H6c6.500 0 7-9 0-10C4-11-7-10-7-2c-6 1-5 9 1 9z"/>',
     "key": '<circle cx="-5" r="5"/><path d="M0 0h11M7 0v4"/>',
     "globe": '<circle r="10"/><ellipse rx="4.5" ry="10"/><path d="M-10 0h20"/>',
@@ -350,17 +347,15 @@ def art(s, name):
             s.rect(138, 37 + i * 40, w, 6, 3, e if i == 0 else c["amber"])
         for i, h in enumerate((16, 26, 20, 38, 30, 44, 34)):
             s.rect(279 + i * 14.500, 84 - h, 9, h, 2.500, e, f'fill-opacity="{0.35 + i * 0.1:.2f}"')
-    elif name == "chat":
-        s.rect(28, 26, 128, 30, 15, c["raise_"], f'stroke="{m}"')
-        s.rect(44, 38, 84, 6, 3, c["muted"], 'fill-opacity=".6"')
-        s.rect(264, 58, 128, 30, 15, e)
-        s.rect(282, 70, 76, 6, 3, c["ink"], 'fill-opacity=".75"')
-        s.css.append(FLOW_CSS)
-        s.path("M164 41C200 41 190 57 196 57", e, 2, 'class="f"')
-        s.path("M224 57C240 57 226 73 256 73", e, 2, 'class="f"')
-        s.add(f'<circle cx="210" cy="57" r="19" fill="{e}" fill-opacity=".16"/>')
-        s.rect(202, 55, 16, 12, 3, e)
-        s.path("M205 55v-4a5 5 0 0 1 10 0v4", e, 2.200)
+    elif name == "connector":
+        for i, (icon, w) in enumerate((("server", 112), ("shield", 147), ("key", 86))):
+            y = 14 + i * 32
+            s.rect(28, y, 364, 26, 8, c["raise_"], f'stroke="{m}"')
+            s.icon(icon, 48, y + 13, e, .62, 1.6)
+            s.rect(72, y + 10, w, 6, 3, c["muted"], 'fill-opacity=".55"')
+            for k in range(12):
+                s.rect(262 + k * 8.6, y + 7, 5, 12, 2, e, f'fill-opacity="{.3 if i == 1 and k in (7, 8) else 1}"')
+            s.add(f'<circle cx="376" cy="{y + 13}" r="4.5" fill="{c["amber"] if i == 1 else e}"/>')
     elif name == "pulse":
         s.path("M28 62H392", m, 1.500)
         line = "M28 62h92l10-14 10 14h20l12-38 16 66 12-28h24l10-12 10 12h148"
@@ -556,8 +551,8 @@ def render_stack(c, narrow=False):
 def render_flow(c, narrow=False):
     label = ("Microinverters reach Home Assistant through Envertech Local, the Envertech portal through Envertech Solar, "
              "openGym through its integration and the TI connector through TI-Lage Monitor over MQTT. Home Assistant feeds the "
-             "dashboards. Enigma 3 talks to a self-hosted SecureChat server with end-to-end encryption.")
-    s = Svg(*((420, 640) if narrow else (860, 372)), c, label)
+             "dashboards.")
+    s = Svg(*((420, 504) if narrow else (860, 282)), c, label)
     s.card()
     s.css.append(FLOW_CSS)
     e = c["ember"]
@@ -584,11 +579,6 @@ def render_flow(c, narrow=False):
         node(120, 346, 180, "home", "Home Assistant", True, 54)
         link("M210 400V430")
         node(120, 430, 180, "chart", "Dashboards")
-        s.path("M24 508H396", c["line"], 1.500)
-        link("M196 555H222")
-        node(24, 532, 172, "chat", "Enigma 3")
-        node(222, 532, 168, "server", "Your server")
-        s.text(210, 608, "end-to-end encrypted", 13.500, c["muted"], anchor="middle")
         return s.render()
     for i, (icon, a, b, icon2) in enumerate(rows):
         y = 28 + i * 60
@@ -599,11 +589,6 @@ def render_flow(c, narrow=False):
     link("M664 141H694")
     node(488, 111, 176, "home", "Home Assistant", True, 60)
     node(694, 118, 138, "chart", "Dashboards")
-    s.path("M28 278H832", c["line"], 1.500)
-    link("M206 325H246")
-    node(28, 302, 178, "chat", "Enigma 3")
-    node(246, 302, 186, "server", "Your server")
-    s.text(456, 330, "End-to-end encrypted, hosted by you", 14.500, c["muted"])
     return s.render()
 
 
@@ -616,7 +601,7 @@ def render_banner(c, narrow=False):
     s.card()
     s.add(f'<rect width="{w}" height="{h}" rx="18" fill="url(#bg)"/>')
     s.css.append(FLOW_CSS)
-    spread = [("sun", -108, -88), ("shield", 26, -110), ("chat", 138, -52), ("server", 132, 64), ("pulse", 0, 110), ("bolt", -124, 72)]
+    spread = [("sun", -108, -88), ("shield", 26, -110), ("key", 138, -52), ("server", 132, 64), ("pulse", 0, 110), ("bolt", -124, 72)]
     k = .92 if narrow else 1
     nodes = [(icon, round(cx + dx * k), round(cy + dy * k)) for icon, dx, dy in spread]
     for i, (_, x, y) in enumerate(nodes):
@@ -676,21 +661,22 @@ def main():
     stats = json.loads(pathlib.Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else collect()
     (OUT / "cards").mkdir(parents=True, exist_ok=True)
     extras, data = extra_projects(stats), stats.get("projects", {})
+    featured = [p for p in PROJECTS if not data or p["repo"].lower() in data]  # skip deleted or private repos
     for theme, c in THEMES.items():
         files = {
             "banner": render_banner(c), "banner-narrow": render_banner(c, True), "flow": render_flow(c), "flow-narrow": render_flow(c, True),
             "releases": render_releases(stats, c), "activity": render_activity(stats, c), "stats": render_stats(stats, c),
             "achievements": render_achievements(stats.get("achievements") or [], c), "stack": render_stack(c), "stack-narrow": render_stack(c, True),
         }
-        files |= {f"cards/{p['repo']}": render_card(p, data.get(p["repo"].lower(), {}), c) for p in PROJECTS}
+        files |= {f"cards/{p['repo']}": render_card(p, data.get(p["repo"].lower(), {}), c) for p in featured}
         files |= {f"cards/{p['repo']}": render_mini(p, data.get(p["repo"].lower(), {}), c) for p in extras}
         for name, svg in files.items():
             (OUT / f"{name}-{theme}.svg").write_text(svg, encoding="utf-8")
-    keep = {f"{p['repo']}-{t}.svg" for p in PROJECTS + extras for t in THEMES}
+    keep = {f"{p['repo']}-{t}.svg" for p in featured + extras for t in THEMES}
     for old in (OUT / "cards").glob("*.svg"):
         if old.name not in keep:
             old.unlink()
-    update_readme({"featured": PROJECTS, "projects": extras})
+    update_readme({"featured": featured, "projects": extras})
 
 
 if __name__ == "__main__":
